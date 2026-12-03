@@ -5,7 +5,7 @@ abstract: >-
   A working prototype that scores combinations of road and environmental
   conditions with a Random Forest model and explains each score with TreeSHAP,
   to help road engineers build a reviewable inspection shortlist. Trained on
-  synthetic data (Kaggle Playground Series S5E10). Selected for presentation
+  synthetic data (Kaggle Playground Series S5E10). Presented on 27 November 2026
   at the 4th International Conference on Smart Sustainable Development
   (SSD 2026) project showcase, project P21.
 type: software
