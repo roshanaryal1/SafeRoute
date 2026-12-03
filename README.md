@@ -15,7 +15,7 @@ not predict real crash probabilities.
 
 | | |
 |---|---|
-| Status | Selected for presentation at the 4th International Conference on Smart Sustainable Development (SSD 2026), project showcase P21, Auckland, 27 November 2026 |
+| Status | Presented at the 4th International Conference on Smart Sustainable Development (SSD 2026), project showcase P21, Auckland, 27 November 2026 |
 | Live demo | <https://roadaccident-roshanar-aryal.streamlit.app/> (free tier; allow about 90 seconds to wake) |
 | Slides | [`ssd2026/presentation/`](ssd2026/presentation/) |
 | Author | Roshan Aryal, Independent Researcher, Auckland, New Zealand |
