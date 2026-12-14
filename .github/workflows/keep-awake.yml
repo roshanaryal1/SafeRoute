@@ -1,0 +1,53 @@
+name: Keep Streamlit demo awake
+
+# Streamlit Community Cloud puts idle apps to sleep. A plain HTTP request
+# does not wake them; a browser has to press the wake button. This visits
+# the demo on a schedule and presses it when the sleep page is shown.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: true
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      APP_URL: https://roadaccident-roshanar-aryal.streamlit.app/
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Visit the app and wake it if asleep
+        shell: python
+        run: |
+          import os
+          from playwright.sync_api import sync_playwright
+
+          url = os.environ["APP_URL"]
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(url, wait_until="domcontentloaded", timeout=90_000)
+              page.wait_for_timeout(10_000)
+              button = page.get_by_test_id("wakeup-button-viewer")
+              if button.count() > 0:
+                  print("App was asleep, pressing wake button")
+                  button.first.click()
+                  page.wait_for_timeout(60_000)
+              else:
+                  print("App already awake")
+              print("Final title:", page.title())
+              browser.close()
